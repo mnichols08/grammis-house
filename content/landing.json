@@ -41,6 +41,11 @@
       "type": "component"
     },
     {
+      "heading": "Latest posts",
+      "id": "latest-posts",
+      "type": "latest-posts"
+    },
+    {
       "id": "this-season",
       "markdown": "## This season: Thanksgiving\n\nEverybody's spread out now, so Grammi wrote it all down. Find the turkey, the sides, and the pie, and cook them wherever you are this year. Then send her a picture.",
       "type": "rich-text"
