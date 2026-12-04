@@ -51,16 +51,16 @@
       "type": "rich-text"
     },
     {
+      "heading": "Holiday collections",
+      "id": "collections",
+      "type": "series"
+    },
+    {
       "count": 8,
       "heading": "Grammi's recipes",
       "id": "recipes",
       "show": "recipes",
       "type": "latest-posts"
-    },
-    {
-      "heading": "Holiday collections",
-      "id": "collections",
-      "type": "series"
     },
     {
       "id": "advent",
