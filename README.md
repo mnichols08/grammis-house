@@ -224,6 +224,11 @@ Every build checks today's date, and the site rebuilds every hour, so a new seas
 of its start date. `openblog serve` redecorates by itself at midnight. Days are UTC, so the switch happens
 around 7 or 8 pm the evening before on the East Coast.
 
+grammishouse.com is built on Railway, not Pages, so the hourly build doesn't reach it. The `season` job in
+`.github/workflows/pages.yml` checks the calendar each hour and, when the look has changed, commits
+`.github/season-live.txt` and pushes; the push makes Railway rebuild. `publish.auto` is on, so Studio sends
+each published change out as it's saved (drafts stay private). Test the calendar with `node --test scripts/season-check.test.mjs`.
+
 **Each holiday keeps its own decorations.** Every recipe belongs to a holiday collection
 (`content/series/thanksgiving.md`, `christmas.md`), and each collection names its theme. So in
 December, the Thanksgiving recipes still have their autumn look while the rest of the house is up for Christmas.

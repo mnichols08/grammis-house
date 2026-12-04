@@ -94,3 +94,34 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Puts the calendar's look up on grammishouse.com. That site is built on Railway from this repository,
+  # and the build above only refreshes the GitHub Pages copy, so a new season reaches Railway only when
+  # something pushes. Each run works out today's look (scripts/season-check.mjs) and, only when it differs
+  # from the one last put up (.github/season-live.txt), commits that and pushes. The push makes Railway rebuild.
+  season:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put up today's look if the calendar has changed it
+        run: |
+          set -eu
+          git pull --rebase --quiet origin main
+          look=$(node scripts/season-check.mjs openblog.json)
+          if [ -z "$look" ]; then
+            echo "The calendar gave no look; leaving the site as it is."
+            exit 1
+          fi
+          last=$(cat .github/season-live.txt 2>/dev/null || true)
+          if [ "$look" = "$last" ]; then
+            echo "The $look look is already up."
+            exit 0
+          fi
+          printf '%s\n' "$look" > .github/season-live.txt
+          git config user.name "Mikey Nichols"
+          git config user.email "mnix@journeytocode.io"
+          git add .github/season-live.txt
+          git commit -m "Put up the $look look"
+          git push origin HEAD:main

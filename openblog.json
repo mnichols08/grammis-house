@@ -146,7 +146,7 @@
   "publish": {
     "remote": "origin",
     "branch": "main",
-    "auto": false,
+    "auto": true,
     "includeDrafts": false,
     "paths": [
       "content",
